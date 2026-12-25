@@ -1,8 +1,8 @@
 #EpicRename by Justin Brubaker. https://www.spigotmc.org/resources/epicrename.4341/
-#Version 3.12.1+
+#Version 3.13+
 
 #DO NOT CHANGE THIS PLEASE
-config_version: 13
+config_version: 14
 
 #Plugin Prefix
 prefix: '&8[&bEpic&fRename&8] &f'
@@ -29,19 +29,38 @@ xp:
 blacklists:
   material:
     - 'VAILD_MATERIAL_HERE'
+  # Optional per-command material blacklists. Combined with blacklists.material.
+  # Command names: rename, lore, setloreline, removeloreline, insertloreline, glow, removeglow,
+  # removename, removelore, hideenchantments, unhideenchantments, addloreline, editname, editlore,
+  # editloreline, copylore, pastelore, copyname, pastename, itemhide, itemunhide, unbreakable, removeunbreakable, anvil
+  material_per_command:
+    lore: []
+    rename: []
   #Only player provided text is checked against the text blacklist. 
   #Use blacklists.existingname or blacklists.existingloreline to prevent players from 
   #editing already created items with certain text as part of their name or lore.
   text:
     - 'some_bad_phrase_here'
+  text_per_command:
+    lore: []
+    rename: []
+  # Regex patterns matched against player provided text. Invalid patterns are skipped.
+  # Example to block non-ASCII characters: '[^\u0000-\u007F]+'
+  regex: []
+  regex_per_command:
+    rename: []
   
   #These values are checked without color and are case insensitive.  
   existingname:
     - 'a name that is not case sensitive'
+  existingname_per_command:
+    lore: []
   
   #These values are checked without color and are case insensitive.    
   existingloreline:
     - 'a string of text to check for every lore line that is not case sensitive'
+  existingloreline_per_command:
+    lore: []
     
 #Character limit for /rename. Default limit is 30 characters.
 rename_character_limit:
@@ -50,6 +69,9 @@ rename_character_limit:
 
 #Maximum lines allowed for /setloreline
 setloreline_max_lines: 20
+
+#Maximum lore lines allowed for /addloreline. Set to -1 for no limit.
+addloreline_max_lines: 20
 
 #Formatting Code Limit.
 formatting_code_limit:
@@ -104,3 +126,17 @@ command_argument:
     
 'block_&x_color_codes': true
 convert_legacy_glowing_to_modern_glowing: true
+
+# MiniMessage formatting for player provided item names and lore. Default is off so existing & color codes keep working.
+# https://docs.advntr.dev/minimessage/index.html
+minimessage:
+  enabled: false
+
+# Translate & color codes typed in anvils. Requires permission epicrename.anvil
+anvil:
+  color_codes: false
+
+# Make dropped item entities glow. Default is off.
+dropped_items:
+  entity_glow: false
+  only_custom_named: true

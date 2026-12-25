@@ -33,6 +33,7 @@ public class FormattingCodeCounter {
 		}
 		
 		int numOfCodes = getAmountOfColorCodes(valueToCheck, '&');
+		numOfCodes = numOfCodes + MiniMessageUtil.countFormattingTags(valueToCheck);
 		Debug.send("[FormattingCodeCounter#checkMaxColorCodes] Number of formatting codes: " + numOfCodes);
 		
 		if (numOfCodes > Main.getInstance().getConfig().getInt("formatting_code_limit." + EpicRenameCommands.getStringName(cmd) + ".max")) {
@@ -66,6 +67,7 @@ public class FormattingCodeCounter {
 		}
 		
 		int numOfCodes = getAmountOfColorCodes(valueToCheck, '&');
+		numOfCodes = numOfCodes + MiniMessageUtil.countFormattingTags(valueToCheck);
 		Debug.send("[FormattingCodeCounter#checkMinColorCodes] Number of formatting codes: " + numOfCodes);
 		
 		if (numOfCodes < Main.getInstance().getConfig().getInt("formatting_code_limit." + EpicRenameCommands.getStringName(cmd) + ".min")) {
@@ -114,18 +116,12 @@ public class FormattingCodeCounter {
 	 * @param erc
 	 */
 	public static void sendMinNotReachedMsg(Player p, EpicRenameCommands erc) {
-		if (erc.equals(EpicRenameCommands.RENAME) || erc.equals(EpicRenameCommands.LORE)
-				|| erc.equals(EpicRenameCommands.SETLORELINE) || erc.equals(EpicRenameCommands.INSERTLORELINE)) {
-			String msgFromConfig = Main.getMsgFromConfig("format_code_limit.min_not_reached");
-			FileConfiguration config = Main.getInstance().getConfig();
-			int minimum = config.getInt("formatting_code_limit." + EpicRenameCommands.getStringName(erc) + ".min");
-		
-			msgFromConfig = msgFromConfig.replace("{min}", String.valueOf(minimum));
-			Messager.msgPlayer(msgFromConfig, p);
-		} else {
-			Debug.send("[FormattingCodeCounter#sendMinNotReachedMsg] This method can only handle messages for RENAME, LORE, SETLORELINE, INSERTLORELINE."
-					+ " config.yml version 8 only supports those commands.");
-		}
+		String msgFromConfig = Main.getMsgFromConfig("format_code_limit.min_not_reached");
+		FileConfiguration config = Main.getInstance().getConfig();
+		int minimum = config.getInt("formatting_code_limit." + EpicRenameCommands.getStringName(erc) + ".min");
+	
+		msgFromConfig = msgFromConfig.replace("{min}", String.valueOf(minimum));
+		Messager.msgPlayer(msgFromConfig, p);
 	}
 	
 	/**
@@ -134,18 +130,12 @@ public class FormattingCodeCounter {
 	 * @param erc
 	 */
 	public static void sendMaxReachedMsg(Player p, EpicRenameCommands erc) {
-		if (erc.equals(EpicRenameCommands.RENAME) || erc.equals(EpicRenameCommands.LORE)
-				|| erc.equals(EpicRenameCommands.SETLORELINE) || erc.equals(EpicRenameCommands.INSERTLORELINE)) {
-			String msgFromConfig = Main.getMsgFromConfig("format_code_limit.max_reached");
-			FileConfiguration config = Main.getInstance().getConfig();
-			int minimum = config.getInt("formatting_code_limit." + EpicRenameCommands.getStringName(erc) + ".max");
-			
-			msgFromConfig = msgFromConfig.replace("{max}", String.valueOf(minimum));
-			Messager.msgPlayer(msgFromConfig, p);
-		} else {
-			Debug.send("[FormattingCodeCounter#sendMaxReachedMsg] This method can only handle messages for RENAME, LORE, SETLORELINE, INSERTLORELINE."
-					+ " config.yml version 8 only supports those commands.");
-		}
+		String msgFromConfig = Main.getMsgFromConfig("format_code_limit.max_reached");
+		FileConfiguration config = Main.getInstance().getConfig();
+		int maximum = config.getInt("formatting_code_limit." + EpicRenameCommands.getStringName(erc) + ".max");
+		
+		msgFromConfig = msgFromConfig.replace("{max}", String.valueOf(maximum));
+		Messager.msgPlayer(msgFromConfig, p);
 	}
 	
 }

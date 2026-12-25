@@ -56,6 +56,7 @@ public class ConfigUpdater {
 
 		updateConfigYmlStringList("blacklists.material", "VAILD_MATERIAL_HERE");
 		updateConfigYmlStringList("blacklists.text", "some_bad_phrase_here");
+		updateConfigYmlStringList("blacklists.regex");
 		updateConfigYmlStringList("blacklists.existingname", "a name that is not case sensitive");
 		updateConfigYmlStringList("blacklists.existingloreline",
 				"a string of text to check for every lore line that is not case sensitive");
@@ -64,6 +65,7 @@ public class ConfigUpdater {
 		updateConfigYmlInteger("rename_character_limit.limit", 30);
 
 		updateConfigYmlInteger("setloreline_max_lines", 20);
+		updateConfigYmlInteger("addloreline_max_lines", 20);
 
 		updateConfigYmlBoolean("formatting_code_limit.enabled", false);
 		updateConfigYmlInteger("formatting_code_limit.rename.min", 0);
@@ -96,6 +98,11 @@ public class ConfigUpdater {
 		
 		updateConfigYmlBoolean("block_&x_color_codes", true);
 		updateConfigYmlBoolean("convert_legacy_glowing_to_modern_glowing", true);
+		
+		updateConfigYmlBoolean("minimessage.enabled", false);
+		updateConfigYmlBoolean("anvil.color_codes", false);
+		updateConfigYmlBoolean("dropped_items.entity_glow", false);
+		updateConfigYmlBoolean("dropped_items.only_custom_named", true);
 	}
 
 	public static void updateMessagesYml() {
@@ -368,6 +375,13 @@ public class ConfigUpdater {
 		updateMessagesYmlString("addloreline.no_permission_for_material", "&cSorry you don''t have permission for that material.");
 		updateMessagesYmlString("addloreline.success", "&aAdded lore to the item successfully.");
 		updateMessagesYmlString("addloreline.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("addloreline.max_lines_reached", "&cSorry that item already has the maximum number of lore lines. The limit is {max}.");
+		updateMessagesYmlString("addloreline.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		
+		updateMessagesYmlString("rename.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		updateMessagesYmlString("lore.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		updateMessagesYmlString("setloreline.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		updateMessagesYmlString("insertloreline.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
 		
 		// /editname
 		updateMessagesYmlString("editname.no_permission", "&cSorry you don't have permission to perform that command.");
@@ -396,6 +410,118 @@ public class ConfigUpdater {
 		updateMessagesYmlString("editlore.lore_content_empty", "&cSorry the lore on this item appears to have no content.");
 		updateMessagesYmlString("editlore.click_to_edit", "&a&nClick on this message to start editing the lore of this item.");
 		
+		// /editloreline ISSUE #188
+		updateMessagesYmlString("editloreline.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("editloreline.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("editloreline.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("editloreline.wrong_args", "&cYou need to place a line number after /editloreline. /editloreline <linenumber>");
+		updateMessagesYmlString("editloreline.not_an_int", "&cYou need to provide an integer as the first argument.");
+		updateMessagesYmlString("editloreline.invalid_number", "&cSorry that line number is not valid.");
+		updateMessagesYmlString("editloreline.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("editloreline.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("editloreline.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("editloreline.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("editloreline.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("editloreline.no_lore", "&cSorry that item doesn't have any lore set.");
+		updateMessagesYmlString("editloreline.out_of_bounds", "&cThat line number does not exist in this lore.");
+		updateMessagesYmlString("editloreline.click_to_edit", "&a&nClick on this message to start editing that lore line.");
+		
+		// copy/paste ISSUE #175
+		updateMessagesYmlString("copylore.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("copylore.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("copylore.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("copylore.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("copylore.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("copylore.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("copylore.no_lore", "&cSorry that item doesn't have any lore set.");
+		updateMessagesYmlString("copylore.success", "&aCopied the lore from the item.");
+		
+		updateMessagesYmlString("pastelore.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("pastelore.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("pastelore.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("pastelore.clipboard_empty", "&cYou have not copied any lore. Use /copylore first.");
+		updateMessagesYmlString("pastelore.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("pastelore.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("pastelore.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("pastelore.blacklisted_word_found", "&cSorry that lore contains a blacklisted word.");
+		updateMessagesYmlString("pastelore.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		updateMessagesYmlString("pastelore.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("pastelore.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("pastelore.success", "&aPasted the copied lore onto the item.");
+		
+		updateMessagesYmlString("copyname.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("copyname.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("copyname.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("copyname.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("copyname.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("copyname.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("copyname.no_displayname", "&cSorry that item doesn't have a display name set.");
+		updateMessagesYmlString("copyname.success", "&aCopied the name from the item.");
+		
+		updateMessagesYmlString("pastename.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("pastename.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("pastename.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("pastename.clipboard_empty", "&cYou have not copied a name. Use /copyname first.");
+		updateMessagesYmlString("pastename.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("pastename.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("pastename.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("pastename.blacklisted_word_found", "&cSorry that name contains a blacklisted word.");
+		updateMessagesYmlString("pastename.blacklisted_regex_found", "&cSorry that text matches a blacklisted pattern.");
+		updateMessagesYmlString("pastename.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("pastename.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("pastename.success", "&aPasted the copied name onto the item.");
+		
+		// itemhide / unbreakable ISSUE #69
+		updateMessagesYmlString("itemhide.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("itemhide.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("itemhide.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("itemhide.wrong_args", "&cYou need to provide a flag. /itemhide <attributes, enchantments, unbreakable, destroys, placedon, potion_effects, dye, armor_trim, all>");
+		updateMessagesYmlString("itemhide.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("itemhide.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("itemhide.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("itemhide.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("itemhide.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("itemhide.invalid_flag", "&cSorry that flag is not valid or is not supported on this server version.");
+		updateMessagesYmlString("itemhide.flag_not_supported", "&cSorry none of those item flags are supported on this server version.");
+		updateMessagesYmlString("itemhide.success", "&aHidden the selected item flag(s).");
+		
+		updateMessagesYmlString("itemunhide.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("itemunhide.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("itemunhide.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("itemunhide.wrong_args", "&cYou need to provide a flag. /itemunhide <attributes, enchantments, unbreakable, destroys, placedon, potion_effects, dye, armor_trim, all>");
+		updateMessagesYmlString("itemunhide.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("itemunhide.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("itemunhide.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("itemunhide.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("itemunhide.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("itemunhide.invalid_flag", "&cSorry that flag is not valid or is not supported on this server version.");
+		updateMessagesYmlString("itemunhide.flag_not_supported", "&cSorry none of those item flags are supported on this server version.");
+		updateMessagesYmlString("itemunhide.success", "&aUnhidden the selected item flag(s).");
+		
+		updateMessagesYmlString("unbreakable.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("unbreakable.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("unbreakable.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("unbreakable.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("unbreakable.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("unbreakable.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("unbreakable.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("unbreakable.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("unbreakable.already_unbreakable", "&cThat item is already unbreakable.");
+		updateMessagesYmlString("unbreakable.not_supported", "&cMaking items unbreakable is not supported on this server version.");
+		updateMessagesYmlString("unbreakable.success", "&aMade the item unbreakable.");
+		
+		updateMessagesYmlString("removeunbreakable.no_permission", "&cSorry you don't have permission to perform that command.");
+		updateMessagesYmlString("removeunbreakable.wrong_sender", "&cSorry only a player can use that command.");
+		updateMessagesYmlString("removeunbreakable.disabled_world", "&cYou are in a disabled world.");
+		updateMessagesYmlString("removeunbreakable.blacklisted_material_found", "&cSorry that material is blacklisted.");
+		updateMessagesYmlString("removeunbreakable.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
+		updateMessagesYmlString("removeunbreakable.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
+		updateMessagesYmlString("removeunbreakable.no_permission_for_material", "&cSorry you don't have permission for that material.");
+		updateMessagesYmlString("removeunbreakable.cannot_edit_air", "&cSorry you can't edit nothing.");
+		updateMessagesYmlString("removeunbreakable.not_unbreakable", "&cThat item is not unbreakable.");
+		updateMessagesYmlString("removeunbreakable.not_supported", "&cMaking items unbreakable is not supported on this server version.");
+		updateMessagesYmlString("removeunbreakable.success", "&aRemoved unbreakable from the item.");
+		
 		// rename_character_limit
 		updateMessagesYmlString("rename_character_limit.name_too_long",
 				"&cSorry that name is too long. The character limit is {char}.");
@@ -420,6 +546,7 @@ public class ConfigUpdater {
 		updateMessagesYmlString("blacklists.text.bypass", "&aYou just bypassed the text blacklist.");
 		updateMessagesYmlString("blacklists.existingname.bypass", "&aYou just bypassed the existing name blacklist.");
 		updateMessagesYmlString("blacklists.existinglore.bypass", "&aYou just bypassed the existing lore blacklist.");
+		updateMessagesYmlString("blacklists.regex.bypass", "&aYou just bypassed the regex blacklist.");
 
 		// economy
 		updateMessagesYmlString("economy.bypass", "&aYou just bypassed the economy requirement.");

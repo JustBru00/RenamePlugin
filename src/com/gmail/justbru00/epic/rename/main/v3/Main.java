@@ -19,7 +19,10 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import com.gmail.justbru00.epic.rename.commands.v3.AddLoreLine;
+import com.gmail.justbru00.epic.rename.commands.v3.CopyLore;
+import com.gmail.justbru00.epic.rename.commands.v3.CopyName;
 import com.gmail.justbru00.epic.rename.commands.v3.EditLore;
+import com.gmail.justbru00.epic.rename.commands.v3.EditLoreLine;
 import com.gmail.justbru00.epic.rename.commands.v3.EditName;
 import com.gmail.justbru00.epic.rename.commands.v3.EpicRename;
 import com.gmail.justbru00.epic.rename.commands.v3.Export;
@@ -27,26 +30,38 @@ import com.gmail.justbru00.epic.rename.commands.v3.Glow;
 import com.gmail.justbru00.epic.rename.commands.v3.HideEnchantments;
 import com.gmail.justbru00.epic.rename.commands.v3.Import;
 import com.gmail.justbru00.epic.rename.commands.v3.InsertLoreLine;
+import com.gmail.justbru00.epic.rename.commands.v3.ItemHide;
+import com.gmail.justbru00.epic.rename.commands.v3.ItemUnhide;
 import com.gmail.justbru00.epic.rename.commands.v3.Lore;
+import com.gmail.justbru00.epic.rename.commands.v3.PasteLore;
+import com.gmail.justbru00.epic.rename.commands.v3.PasteName;
 import com.gmail.justbru00.epic.rename.commands.v3.RemoveGlow;
 import com.gmail.justbru00.epic.rename.commands.v3.RemoveLore;
 import com.gmail.justbru00.epic.rename.commands.v3.RemoveLoreLine;
 import com.gmail.justbru00.epic.rename.commands.v3.RemoveName;
+import com.gmail.justbru00.epic.rename.commands.v3.RemoveUnbreakable;
 import com.gmail.justbru00.epic.rename.commands.v3.Rename;
 import com.gmail.justbru00.epic.rename.commands.v3.SetLoreLine;
 import com.gmail.justbru00.epic.rename.commands.v3.UnHideEnchantments;
+import com.gmail.justbru00.epic.rename.commands.v3.Unbreakable;
 import com.gmail.justbru00.epic.rename.configuration.ConfigurationManager;
 import com.gmail.justbru00.epic.rename.enums.v3.MCVersion;
 import com.gmail.justbru00.epic.rename.exploit_prevention.ExploitPreventionListener;
+import com.gmail.justbru00.epic.rename.listeners.v3.AnvilColorListener;
+import com.gmail.justbru00.epic.rename.listeners.v3.ClipboardCleanupListener;
+import com.gmail.justbru00.epic.rename.listeners.v3.DroppedItemGlowListener;
 import com.gmail.justbru00.epic.rename.listeners.v3.OnJoin;
 import com.gmail.justbru00.epic.rename.main.v3.bstats.BStats;
 import com.gmail.justbru00.epic.rename.tabcompleters.EpicRenameTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.ExportTabCompleter;
+import com.gmail.justbru00.epic.rename.tabcompleters.GenericChoiceTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericNoArgsTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericOneArgTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericTwoArgTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.ImportTabCompleter;
 import com.gmail.justbru00.epic.rename.utils.v3.Debug;
+import com.gmail.justbru00.epic.rename.utils.v3.ItemFlagUtil;
+import com.gmail.justbru00.epic.rename.utils.v3.ItemMetaClipboard;
 import com.gmail.justbru00.epic.rename.utils.v3.Messager;
 import com.gmail.justbru00.epic.rename.utils.v3.PluginFile;
 
@@ -85,6 +100,7 @@ public class Main extends JavaPlugin {
 
 	@Override
 	public void onDisable() {
+		ItemMetaClipboard.clearAll();
 		Messager.msgConsole("&cPlugin Disabled.");
 		plugin = null; // Fix memory leak - maybe?
 	}
@@ -146,6 +162,11 @@ public class Main extends JavaPlugin {
 		PluginManager pm = Bukkit.getServer().getPluginManager();
 		pm.registerEvents(new OnJoin(), this);
 		pm.registerEvents(new ExploitPreventionListener(), this);
+		pm.registerEvents(new ClipboardCleanupListener(), this);
+		pm.registerEvents(new DroppedItemGlowListener(), this);
+		if (USE_NEW_GET_HAND) {
+			pm.registerEvents(new AnvilColorListener(), this);
+		}
 
 		// Command Executors and Tab Completers
 		getCommand("rename").setExecutor(new Rename());
@@ -198,6 +219,33 @@ public class Main extends JavaPlugin {
 		
 		getCommand("editlore").setExecutor(new EditLore());
 		getCommand("editlore").setTabCompleter(new GenericNoArgsTabCompleter("editlore"));
+		
+		getCommand("editloreline").setExecutor(new EditLoreLine());
+		getCommand("editloreline").setTabCompleter(new GenericOneArgTabCompleter("editloreline", "<lineNumber>"));
+		
+		getCommand("copylore").setExecutor(new CopyLore());
+		getCommand("copylore").setTabCompleter(new GenericNoArgsTabCompleter("copylore"));
+		
+		getCommand("pastelore").setExecutor(new PasteLore());
+		getCommand("pastelore").setTabCompleter(new GenericNoArgsTabCompleter("pastelore"));
+		
+		getCommand("copyname").setExecutor(new CopyName());
+		getCommand("copyname").setTabCompleter(new GenericNoArgsTabCompleter("copyname"));
+		
+		getCommand("pastename").setExecutor(new PasteName());
+		getCommand("pastename").setTabCompleter(new GenericNoArgsTabCompleter("pastename"));
+		
+		getCommand("itemhide").setExecutor(new ItemHide());
+		getCommand("itemhide").setTabCompleter(new GenericChoiceTabCompleter("itemhide", ItemFlagUtil.FLAG_CHOICES));
+		
+		getCommand("itemunhide").setExecutor(new ItemUnhide());
+		getCommand("itemunhide").setTabCompleter(new GenericChoiceTabCompleter("itemunhide", ItemFlagUtil.FLAG_CHOICES));
+		
+		getCommand("unbreakable").setExecutor(new Unbreakable());
+		getCommand("unbreakable").setTabCompleter(new GenericNoArgsTabCompleter("unbreakable"));
+		
+		getCommand("removeunbreakable").setExecutor(new RemoveUnbreakable());
+		getCommand("removeunbreakable").setTabCompleter(new GenericNoArgsTabCompleter("removeunbreakable"));
 		
 		// Start bstats
 		BStats bstats = new BStats(this, BSTATS_PLUGIN_ID);
