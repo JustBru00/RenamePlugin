@@ -73,12 +73,9 @@ commands:
   pastename:
     description: Pastes a copied display name onto the item in your hand.
     aliases: [eppastename]
-  itemhide:
-    description: Hides item flags such as attributes, enchantments, and unbreakable.
-    aliases: [epitemhide]
-  itemunhide:
-    description: Unhides item flags such as attributes, enchantments, and unbreakable.
-    aliases: [epitemunhide]
+  itemattribute:
+    description: Adds, sets, removes, or lists item attribute modifiers such as attack damage and attack speed.
+    aliases: [epitemattribute, editattribute]
   unbreakable:
     description: Makes the item in your hand unbreakable.
     aliases: [epunbreakable]
@@ -480,19 +477,12 @@ permissions:
   epicrename.pastename.material.*:
     description: Allows all materials for the /pastename command.
 
-  epicrename.itemhide:
-    description: Allows the user to use the /itemhide command.
-  epicrename.itemhide.material.MATERIAL_HERE:
-    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.itemhide.material.STONE
-  epicrename.itemhide.material.*:
-    description: Allows all materials for the /itemhide command.
-
-  epicrename.itemunhide:
-    description: Allows the user to use the /itemunhide command.
-  epicrename.itemunhide.material.MATERIAL_HERE:
-    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.itemunhide.material.STONE
-  epicrename.itemunhide.material.*:
-    description: Allows all materials for the /itemunhide command.
+  epicrename.itemattribute:
+    description: Allows the user to use the /itemattribute command.
+  epicrename.itemattribute.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.itemattribute.material.STONE
+  epicrename.itemattribute.material.*:
+    description: Allows all materials for the /itemattribute command.
 
   epicrename.unbreakable:
     description: Allows the user to use the /unbreakable command.
@@ -712,8 +702,7 @@ permissions:
       epicrename.pastelore.*: true
       epicrename.copyname.*: true
       epicrename.pastename.*: true
-      epicrename.itemhide.*: true
-      epicrename.itemunhide.*: true
+      epicrename.itemattribute.*: true
       epicrename.unbreakable.*: true
       epicrename.removeunbreakable.*: true
       epicrename.anvil: true
@@ -743,8 +732,7 @@ permissions:
       epicrename.pastelore.*: true
       epicrename.copyname.*: true
       epicrename.pastename.*: true
-      epicrename.itemhide.*: true
-      epicrename.itemunhide.*: true
+      epicrename.itemattribute.*: true
       epicrename.unbreakable.*: true
       epicrename.removeunbreakable.*: true
       epicrename.anvil: true
@@ -869,17 +857,11 @@ permissions:
       epicrename.pastename: true
       epicrename.pastename.material.*: true
 
-  epicrename.itemhide.*:
-    description: Provides the user permission for all materials for /itemhide. Also provides basic permission epicrename.itemhide.
+  epicrename.itemattribute.*:
+    description: Provides the user permission for all materials for /itemattribute. Also provides basic permission epicrename.itemattribute.
     children:
-      epicrename.itemhide: true
-      epicrename.itemhide.material.*: true
-
-  epicrename.itemunhide.*:
-    description: Provides the user permission for all materials for /itemunhide. Also provides basic permission epicrename.itemunhide.
-    children:
-      epicrename.itemunhide: true
-      epicrename.itemunhide.material.*: true
+      epicrename.itemattribute: true
+      epicrename.itemattribute.material.*: true
 
   epicrename.unbreakable.*:
     description: Provides the user permission for all materials for /unbreakable. Also provides basic permission epicrename.unbreakable.

@@ -30,8 +30,7 @@ import com.gmail.justbru00.epic.rename.commands.v3.Glow;
 import com.gmail.justbru00.epic.rename.commands.v3.HideEnchantments;
 import com.gmail.justbru00.epic.rename.commands.v3.Import;
 import com.gmail.justbru00.epic.rename.commands.v3.InsertLoreLine;
-import com.gmail.justbru00.epic.rename.commands.v3.ItemHide;
-import com.gmail.justbru00.epic.rename.commands.v3.ItemUnhide;
+import com.gmail.justbru00.epic.rename.commands.v3.ItemAttribute;
 import com.gmail.justbru00.epic.rename.commands.v3.Lore;
 import com.gmail.justbru00.epic.rename.commands.v3.PasteLore;
 import com.gmail.justbru00.epic.rename.commands.v3.PasteName;
@@ -49,18 +48,16 @@ import com.gmail.justbru00.epic.rename.enums.v3.MCVersion;
 import com.gmail.justbru00.epic.rename.exploit_prevention.ExploitPreventionListener;
 import com.gmail.justbru00.epic.rename.listeners.v3.AnvilColorListener;
 import com.gmail.justbru00.epic.rename.listeners.v3.ClipboardCleanupListener;
-import com.gmail.justbru00.epic.rename.listeners.v3.DroppedItemGlowListener;
 import com.gmail.justbru00.epic.rename.listeners.v3.OnJoin;
 import com.gmail.justbru00.epic.rename.main.v3.bstats.BStats;
 import com.gmail.justbru00.epic.rename.tabcompleters.EpicRenameTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.ExportTabCompleter;
-import com.gmail.justbru00.epic.rename.tabcompleters.GenericChoiceTabCompleter;
+import com.gmail.justbru00.epic.rename.tabcompleters.ItemAttributeTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericNoArgsTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericOneArgTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.GenericTwoArgTabCompleter;
 import com.gmail.justbru00.epic.rename.tabcompleters.ImportTabCompleter;
 import com.gmail.justbru00.epic.rename.utils.v3.Debug;
-import com.gmail.justbru00.epic.rename.utils.v3.ItemFlagUtil;
 import com.gmail.justbru00.epic.rename.utils.v3.ItemMetaClipboard;
 import com.gmail.justbru00.epic.rename.utils.v3.Messager;
 import com.gmail.justbru00.epic.rename.utils.v3.PluginFile;
@@ -163,7 +160,6 @@ public class Main extends JavaPlugin {
 		pm.registerEvents(new OnJoin(), this);
 		pm.registerEvents(new ExploitPreventionListener(), this);
 		pm.registerEvents(new ClipboardCleanupListener(), this);
-		pm.registerEvents(new DroppedItemGlowListener(), this);
 		if (USE_NEW_GET_HAND) {
 			pm.registerEvents(new AnvilColorListener(), this);
 		}
@@ -235,11 +231,12 @@ public class Main extends JavaPlugin {
 		getCommand("pastename").setExecutor(new PasteName());
 		getCommand("pastename").setTabCompleter(new GenericNoArgsTabCompleter("pastename"));
 		
-		getCommand("itemhide").setExecutor(new ItemHide());
-		getCommand("itemhide").setTabCompleter(new GenericChoiceTabCompleter("itemhide", ItemFlagUtil.FLAG_CHOICES));
-		
-		getCommand("itemunhide").setExecutor(new ItemUnhide());
-		getCommand("itemunhide").setTabCompleter(new GenericChoiceTabCompleter("itemunhide", ItemFlagUtil.FLAG_CHOICES));
+		try {
+			getCommand("itemattribute").setExecutor(new ItemAttribute());
+			getCommand("itemattribute").setTabCompleter(new ItemAttributeTabCompleter());
+		} catch (NoClassDefFoundError e) {
+			Messager.msgConsole("&c[WARN] /itemattribute is not supported on this server version.");
+		}
 		
 		getCommand("unbreakable").setExecutor(new Unbreakable());
 		getCommand("unbreakable").setTabCompleter(new GenericNoArgsTabCompleter("unbreakable"));

@@ -9,7 +9,7 @@ public enum EpicRenameCommands {
 
 	RENAME, LORE, EPICRENAME, SETLORELINE, REMOVELORELINE, INSERTLORELINE, GLOW, REMOVEGLOW, ALIGN, EXPORT, IMPORT, 
 	REMOVENAME, REMOVELORE, HIDEENCHANTMENTS, UNHIDEENCHANTMENTS, ADDLORELINE, EDITNAME, EDITLORE, EDITLORELINE,
-	COPYLORE, PASTELORE, COPYNAME, PASTENAME, ITEMHIDE, ITEMUNHIDE, UNBREAKABLE, REMOVEUNBREAKABLE, ANVIL;
+	COPYLORE, PASTELORE, COPYNAME, PASTENAME, ITEMATTRIBUTE, UNBREAKABLE, REMOVEUNBREAKABLE, ANVIL;
 	
 	
 	public static String getStringName(EpicRenameCommands e) {
@@ -37,8 +37,7 @@ public enum EpicRenameCommands {
 		case PASTELORE: {return "pastelore";}
 		case COPYNAME: {return "copyname";}
 		case PASTENAME: {return "pastename";}
-		case ITEMHIDE: {return "itemhide";}
-		case ITEMUNHIDE: {return "itemunhide";}
+		case ITEMATTRIBUTE: {return "itemattribute";}
 		case UNBREAKABLE: {return "unbreakable";}
 		case REMOVEUNBREAKABLE: {return "removeunbreakable";}
 		case ANVIL: {return "anvil";}

@@ -32,7 +32,7 @@ blacklists:
   # Optional per-command material blacklists. Combined with blacklists.material.
   # Command names: rename, lore, setloreline, removeloreline, insertloreline, glow, removeglow,
   # removename, removelore, hideenchantments, unhideenchantments, addloreline, editname, editlore,
-  # editloreline, copylore, pastelore, copyname, pastename, itemhide, itemunhide, unbreakable, removeunbreakable, anvil
+  # editloreline, copylore, pastelore, copyname, pastename, itemattribute, unbreakable, removeunbreakable, anvil
   material_per_command:
     lore: []
     rename: []
@@ -135,8 +135,3 @@ minimessage:
 # Translate & color codes typed in anvils. Requires permission epicrename.anvil
 anvil:
   color_codes: false
-
-# Make dropped item entities glow. Default is off.
-dropped_items:
-  entity_glow: false
-  only_custom_named: true
