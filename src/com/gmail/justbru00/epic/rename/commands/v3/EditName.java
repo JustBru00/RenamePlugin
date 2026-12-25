@@ -49,17 +49,17 @@ public class EditName implements CommandExecutor {
 		ItemStack inHand = RenameUtil.getInHand(player);
 		Material m = inHand.getType();
 		
-		if (!Blacklists.checkMaterialBlacklist(m, player)) {
+		if (!Blacklists.checkMaterialBlacklist(m, player, EpicRenameCommands.EDITNAME)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("editname.blacklisted_material_found"), player);
 			return true;
 		}
 		
-		if (!Blacklists.checkExistingName(player)) {
+		if (!Blacklists.checkExistingName(player, EpicRenameCommands.EDITNAME)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("editname.blacklisted_existing_name_found"), player);
 			return true;
 		}
 		
-		if (!Blacklists.checkExistingLore(player)) {
+		if (!Blacklists.checkExistingLore(player, EpicRenameCommands.EDITNAME)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("editname.blacklisted_existing_lore_found"), player);
 			return true;
 		}

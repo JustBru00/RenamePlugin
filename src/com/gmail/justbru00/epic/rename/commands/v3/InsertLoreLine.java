@@ -83,28 +83,34 @@ public class InsertLoreLine implements CommandExecutor {
 							}
 							
 							// Check Text Blacklist
-							if (!Blacklists.checkTextBlacklist(args, player)) {
+							if (!Blacklists.checkTextBlacklist(args, player, EpicRenameCommands.INSERTLORELINE)) {
 								// Failed text blacklist.
 								Messager.msgSenderWithConfigMsg("insertloreline.blacklisted_word_found", sender);
 								return true;
 							}
 							
+							// Issue #184
+							if (!Blacklists.checkRegexBlacklist(args, player, EpicRenameCommands.INSERTLORELINE)) {
+								Messager.msgSenderWithConfigMsg("insertloreline.blacklisted_regex_found", sender);
+								return true;
+							}
+							
 							// Check Material Blacklist
-							if (!Blacklists.checkMaterialBlacklist(type, player)) {
+							if (!Blacklists.checkMaterialBlacklist(type, player, EpicRenameCommands.INSERTLORELINE)) {
 								// Failed material blacklist
 								Messager.msgSenderWithConfigMsg("insertloreline.blacklisted_material_found", sender);
 								return true;
 							}
 							
 							// Check Existing Name Blacklist #81
-							if (!Blacklists.checkExistingName(player)) {
+							if (!Blacklists.checkExistingName(player, EpicRenameCommands.INSERTLORELINE)) {
 								// Failed existing name blacklist
 								Messager.msgSenderWithConfigMsg("insertloreline.blacklisted_existing_name_found", sender);
 								return true;
 							}
 							
 							// Check Existing Lore Blacklist #81
-							if (!Blacklists.checkExistingLore(player)) {
+							if (!Blacklists.checkExistingLore(player, EpicRenameCommands.INSERTLORELINE)) {
 								// Failed existing lore blacklist
 								Messager.msgSenderWithConfigMsg("insertloreline.blacklisted_existing_lore_found", sender);
 								return true;
@@ -139,7 +145,7 @@ public class InsertLoreLine implements CommandExecutor {
 							
 							List<String> newLore = new ArrayList<String>();
 							
-							lineToInsert = Messager.color(lineToInsert);
+							lineToInsert = Messager.colorItemText(lineToInsert);
 							
 							Debug.send("Colored line to insert: " + lineToInsert);
 							

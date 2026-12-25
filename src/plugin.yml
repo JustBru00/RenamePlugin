@@ -1,6 +1,6 @@
 name: EpicRename
 main: com.gmail.justbru00.epic.rename.main.v3.Main
-version: '3.12.2'
+version: '3.13-SNAPSHOT+december.24.2026'
 description: Performs different item modifications with easy to use commands.
 authors: [Justin Brubaker,JustBru00,jayoevans]
 softdepend: [Vault]
@@ -57,7 +57,31 @@ commands:
     aliases: [epeditname]  
   editlore:
     description: Takes the current lore from an item and suggests a /lore command that would give the same output. This allows the player to easily edit the lore.
-    aliases: [epeditlore]  
+    aliases: [epeditlore]
+  editloreline:
+    description: Takes a specific lore line from an item and suggests a /setloreline command that would give the same output.
+    aliases: [epeditloreline, ell]
+  copylore:
+    description: Copies the lore from the item in your hand.
+    aliases: [epcopylore]
+  pastelore:
+    description: Pastes copied lore onto the item in your hand.
+    aliases: [eppastelore]
+  copyname:
+    description: Copies the display name from the item in your hand.
+    aliases: [epcopyname]
+  pastename:
+    description: Pastes a copied display name onto the item in your hand.
+    aliases: [eppastename]
+  itemattribute:
+    description: Adds, sets, removes, or lists item attribute modifiers such as attack damage and attack speed.
+    aliases: [epitemattribute, editattribute]
+  unbreakable:
+    description: Makes the item in your hand unbreakable.
+    aliases: [epunbreakable]
+  removeunbreakable:
+    description: Removes unbreakable from the item in your hand.
+    aliases: [epremoveunbreakable]  
     
 permissions:
   epicrename.epicrename:
@@ -318,6 +342,8 @@ permissions:
     description: Allows the user to bypass the material blacklist.
   epicrename.bypass.textblacklist:
     description: Allows the user to bypass the text blacklist.
+  epicrename.bypass.regexblacklist:
+    description: Allows the user to bypass the regex blacklist.
   epicrename.bypass.existingname:
     description: Allows the user to bypass the existing name blacklist.
   epicrename.bypass.existinglore:
@@ -414,7 +440,110 @@ permissions:
   epicrename.editlore.material.MATERIAL_HERE:
     description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.editlore.material.STONE
   epicrename.editlore.material.*:
-    description: Allows all materials for the /editlore command.                 
+    description: Allows all materials for the /editlore command.
+
+  epicrename.editloreline:
+    description: Allows the user to use the /editloreline command.
+  epicrename.editloreline.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.editloreline.material.STONE
+  epicrename.editloreline.material.*:
+    description: Allows all materials for the /editloreline command.
+
+  epicrename.copylore:
+    description: Allows the user to use the /copylore command.
+  epicrename.copylore.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.copylore.material.STONE
+  epicrename.copylore.material.*:
+    description: Allows all materials for the /copylore command.
+
+  epicrename.pastelore:
+    description: Allows the user to use the /pastelore command.
+  epicrename.pastelore.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.pastelore.material.STONE
+  epicrename.pastelore.material.*:
+    description: Allows all materials for the /pastelore command.
+
+  epicrename.copyname:
+    description: Allows the user to use the /copyname command.
+  epicrename.copyname.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.copyname.material.STONE
+  epicrename.copyname.material.*:
+    description: Allows all materials for the /copyname command.
+
+  epicrename.pastename:
+    description: Allows the user to use the /pastename command.
+  epicrename.pastename.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.pastename.material.STONE
+  epicrename.pastename.material.*:
+    description: Allows all materials for the /pastename command.
+
+  epicrename.itemattribute:
+    description: Allows the user to use the /itemattribute command.
+  epicrename.itemattribute.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.itemattribute.material.STONE
+  epicrename.itemattribute.material.*:
+    description: Allows all materials for the /itemattribute command.
+
+  epicrename.unbreakable:
+    description: Allows the user to use the /unbreakable command.
+  epicrename.unbreakable.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.unbreakable.material.STONE
+  epicrename.unbreakable.material.*:
+    description: Allows all materials for the /unbreakable command.
+
+  epicrename.removeunbreakable:
+    description: Allows the user to use the /removeunbreakable command.
+  epicrename.removeunbreakable.material.MATERIAL_HERE:
+    description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.removeunbreakable.material.STONE
+  epicrename.removeunbreakable.material.*:
+    description: Allows all materials for the /removeunbreakable command.
+
+  epicrename.anvil:
+    description: Allows color codes in anvils when anvil.color_codes is enabled.
+  epicrename.anvil.format.a:
+    description: Permission for the color code a in anvils.
+  epicrename.anvil.format.b:
+    description: Permission for the color code b in anvils.
+  epicrename.anvil.format.c:
+    description: Permission for the color code c in anvils.
+  epicrename.anvil.format.d:
+    description: Permission for the color code d in anvils.
+  epicrename.anvil.format.e:
+    description: Permission for the color code e in anvils.
+  epicrename.anvil.format.f:
+    description: Permission for the color code f in anvils.
+  epicrename.anvil.format.0:
+    description: Permission for the color code 0 in anvils.
+  epicrename.anvil.format.1:
+    description: Permission for the color code 1 in anvils.
+  epicrename.anvil.format.2:
+    description: Permission for the color code 2 in anvils.
+  epicrename.anvil.format.3:
+    description: Permission for the color code 3 in anvils.
+  epicrename.anvil.format.4:
+    description: Permission for the color code 4 in anvils.
+  epicrename.anvil.format.5:
+    description: Permission for the color code 5 in anvils.
+  epicrename.anvil.format.6:
+    description: Permission for the color code 6 in anvils.
+  epicrename.anvil.format.7:
+    description: Permission for the color code 7 in anvils.
+  epicrename.anvil.format.8:
+    description: Permission for the color code 8 in anvils.
+  epicrename.anvil.format.9:
+    description: Permission for the color code 9 in anvils.
+  epicrename.anvil.format.m:
+    description: Permission for the format code m in anvils.
+  epicrename.anvil.format.n:
+    description: Permission for the format code n in anvils.
+  epicrename.anvil.format.l:
+    description: Permission for the format code l in anvils.
+  epicrename.anvil.format.k:
+    description: Permission for the format code k in anvils.
+  epicrename.anvil.format.o:
+    description: Permission for the format code o in anvils.
+  epicrename.anvil.format.hex:
+    description: Permission for any hex color code in anvils.
   
   epicrename.rename.format.*:
     description: Allows all formatting codes for the /rename command.
@@ -568,6 +697,16 @@ permissions:
       epicrename.addloreline.*: true
       epicrename.editname.*: true
       epicrename.editlore.*: true
+      epicrename.editloreline.*: true
+      epicrename.copylore.*: true
+      epicrename.pastelore.*: true
+      epicrename.copyname.*: true
+      epicrename.pastename.*: true
+      epicrename.itemattribute.*: true
+      epicrename.unbreakable.*: true
+      epicrename.removeunbreakable.*: true
+      epicrename.anvil: true
+      epicrename.anvil.format.*: true
       
   epicrename.poweruser:
     description: Provides the user permission for all materials and all formatting codes for all commands except for /import, /epicrename reload, or /epicrename debug. Does not provide bypass permissions. Use epicrename.bypass.* for that.
@@ -588,6 +727,16 @@ permissions:
       epicrename.addloreline.*: true
       epicrename.editname.*: true
       epicrename.editlore.*: true
+      epicrename.editloreline.*: true
+      epicrename.copylore.*: true
+      epicrename.pastelore.*: true
+      epicrename.copyname.*: true
+      epicrename.pastename.*: true
+      epicrename.itemattribute.*: true
+      epicrename.unbreakable.*: true
+      epicrename.removeunbreakable.*: true
+      epicrename.anvil: true
+      epicrename.anvil.format.*: true
       
   epicrename.rename.*:
     description: Provides the user permission for all materials and all formatting codes for /rename. Also provides basic permission epicrename.rename.        
@@ -676,14 +825,89 @@ permissions:
     description: Provides the user permission for all materials for /editlore. Also provides basic permission epicrename.editlore.
     children:
       epicrename.editlore: true
-      epicrename.editlore.material.*: true            
+      epicrename.editlore.material.*: true
+
+  epicrename.editloreline.*:
+    description: Provides the user permission for all materials for /editloreline. Also provides basic permission epicrename.editloreline.
+    children:
+      epicrename.editloreline: true
+      epicrename.editloreline.material.*: true
+
+  epicrename.copylore.*:
+    description: Provides the user permission for all materials for /copylore. Also provides basic permission epicrename.copylore.
+    children:
+      epicrename.copylore: true
+      epicrename.copylore.material.*: true
+
+  epicrename.pastelore.*:
+    description: Provides the user permission for all materials for /pastelore. Also provides basic permission epicrename.pastelore.
+    children:
+      epicrename.pastelore: true
+      epicrename.pastelore.material.*: true
+
+  epicrename.copyname.*:
+    description: Provides the user permission for all materials for /copyname. Also provides basic permission epicrename.copyname.
+    children:
+      epicrename.copyname: true
+      epicrename.copyname.material.*: true
+
+  epicrename.pastename.*:
+    description: Provides the user permission for all materials for /pastename. Also provides basic permission epicrename.pastename.
+    children:
+      epicrename.pastename: true
+      epicrename.pastename.material.*: true
+
+  epicrename.itemattribute.*:
+    description: Provides the user permission for all materials for /itemattribute. Also provides basic permission epicrename.itemattribute.
+    children:
+      epicrename.itemattribute: true
+      epicrename.itemattribute.material.*: true
+
+  epicrename.unbreakable.*:
+    description: Provides the user permission for all materials for /unbreakable. Also provides basic permission epicrename.unbreakable.
+    children:
+      epicrename.unbreakable: true
+      epicrename.unbreakable.material.*: true
+
+  epicrename.removeunbreakable.*:
+    description: Provides the user permission for all materials for /removeunbreakable. Also provides basic permission epicrename.removeunbreakable.
+    children:
+      epicrename.removeunbreakable: true
+      epicrename.removeunbreakable.material.*: true
+
+  epicrename.anvil.format.*:
+    description: Allows all formatting codes in anvils.
+    children:
+      epicrename.anvil.format.a: true
+      epicrename.anvil.format.b: true
+      epicrename.anvil.format.c: true
+      epicrename.anvil.format.d: true
+      epicrename.anvil.format.e: true
+      epicrename.anvil.format.f: true
+      epicrename.anvil.format.0: true
+      epicrename.anvil.format.1: true
+      epicrename.anvil.format.2: true
+      epicrename.anvil.format.3: true
+      epicrename.anvil.format.4: true
+      epicrename.anvil.format.5: true
+      epicrename.anvil.format.6: true
+      epicrename.anvil.format.7: true
+      epicrename.anvil.format.8: true
+      epicrename.anvil.format.9: true
+      epicrename.anvil.format.m: true
+      epicrename.anvil.format.n: true
+      epicrename.anvil.format.l: true
+      epicrename.anvil.format.k: true
+      epicrename.anvil.format.o: true
+      epicrename.anvil.format.hex: true            
       
   epicrename.bypass.*:
-    description: Provides the user permission to bypass all the things. Bypasses character limit, material blacklist, text blacklist, existing name blacklist, existing lore blacklist, all economy or experience costs, formatting code minimum, formatting code maximum.
+    description: Provides the user permission to bypass all the things. Bypasses character limit, material blacklist, text blacklist, regex blacklist, existing name blacklist, existing lore blacklist, all economy or experience costs, formatting code minimum, formatting code maximum.
     children:
       epicrename.bypass.charlimit: true
       epicrename.bypass.materialblacklist: true
       epicrename.bypass.textblacklist: true
+      epicrename.bypass.regexblacklist: true
       epicrename.bypass.existingname: true
       epicrename.bypass.existinglore: true
       epicrename.bypass.costs.*: true

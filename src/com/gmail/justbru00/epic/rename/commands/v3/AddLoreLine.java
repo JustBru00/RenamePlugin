@@ -54,22 +54,27 @@ public class AddLoreLine implements CommandExecutor {
 		ItemStack inHand = RenameUtil.getInHand(player);
 		Material m = inHand.getType();
 		
-		if (!Blacklists.checkTextBlacklist(args, player)) {
-			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_word_found"), player);
+		if (!Blacklists.checkTextBlacklist(args, player, EpicRenameCommands.ADDLORELINE)) {
+			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.blacklisted_word_found"), player);
 			return true;
 		}
 		
-		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player)) {
+		if (!Blacklists.checkRegexBlacklist(args, player, EpicRenameCommands.ADDLORELINE)) {
+			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.blacklisted_regex_found"), player);
+			return true;
+		}
+		
+		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player, EpicRenameCommands.ADDLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.blacklisted_material_found"), player);
 			return true;
 		}
 		
-		if (!Blacklists.checkExistingName(player)) {
+		if (!Blacklists.checkExistingName(player, EpicRenameCommands.ADDLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.blacklisted_existing_name_found"), player);
 			return true;
 		}
 		
-		if (!Blacklists.checkExistingLore(player)) {
+		if (!Blacklists.checkExistingLore(player, EpicRenameCommands.ADDLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.blacklisted_existing_lore_found"), player);
 			return true;
 		}
@@ -118,9 +123,16 @@ public class AddLoreLine implements CommandExecutor {
 		
 		if (im.hasLore()) {
 			newLore = im.getLore();
-		} 
+		}
 		
-		newLore.add(Messager.color(loreToBeSet));		
+		// Issue #193
+		int maxLines = Main.getInstance().getConfig().getInt("addloreline_max_lines", 20);
+		if (maxLines >= 0 && newLore.size() >= maxLines) {
+			Messager.msgPlayer(Main.getMsgFromConfig("addloreline.max_lines_reached").replace("{max}", String.valueOf(maxLines)), player);
+			return true;
+		}
+		
+		newLore.add(Messager.colorItemText(loreToBeSet));		
 		im.setLore(newLore);
 		inHand.setItemMeta(im);
 		if (Main.USE_NEW_GET_HAND) {
