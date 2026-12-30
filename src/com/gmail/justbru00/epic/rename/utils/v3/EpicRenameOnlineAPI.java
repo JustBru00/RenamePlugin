@@ -62,8 +62,8 @@ public class EpicRenameOnlineAPI {
 		httpsConn.setRequestProperty("Content-Type", "0");
 		httpsConn.setRequestMethod("GET");
 		httpsConn.setUseCaches(false);
-		httpsConn.setConnectTimeout(300);
-		httpsConn.setReadTimeout(1000);
+		httpsConn.setConnectTimeout(5000);
+		httpsConn.setReadTimeout(10000);
 		httpsConn.setAllowUserInteraction(false);
 		httpsConn.setInstanceFollowRedirects(false);
 		httpsConn.setRequestProperty("Connection", "close");
@@ -137,8 +137,8 @@ public class EpicRenameOnlineAPI {
 		HttpsURLConnection httpsCon = (HttpsURLConnection) formattedUrl.openConnection();
 		httpsCon.setDoOutput(true);
 		httpsCon.setDoInput(true);
-		httpsCon.setConnectTimeout(300);
-		httpsCon.setReadTimeout(1000);
+		httpsCon.setConnectTimeout(5000);
+		httpsCon.setReadTimeout(10000);
 		httpsCon.setRequestMethod("POST");
 
 		OutputStreamWriter out = new OutputStreamWriter(httpsCon.getOutputStream(), "UTF-8");
