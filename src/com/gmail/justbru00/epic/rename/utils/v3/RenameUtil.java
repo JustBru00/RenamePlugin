@@ -34,13 +34,15 @@ public class RenameUtil {
 
 			ItemStack inHand = RenameUtil.getInHand(player); // Item in the players hand.
 
-			if (Blacklists.checkTextBlacklist(args, player)) { // Check Text Blacklist
+			if (Blacklists.checkTextBlacklist(args, player, EpicRenameCommands.RENAME)) { // Check Text Blacklist
 				Debug.send("[RenameUtil] Passed Text Blacklist");
-				if (Blacklists.checkMaterialBlacklist(inHand.getType(), player)) { // Check Material Blacklist
+				if (Blacklists.checkRegexBlacklist(args, player, EpicRenameCommands.RENAME)) { // Issue #184
+					Debug.send("[RenameUtil] Passed Regex Blacklist");
+				if (Blacklists.checkMaterialBlacklist(inHand.getType(), player, EpicRenameCommands.RENAME)) { // Check Material Blacklist
 					Debug.send("[RenameUtil] Passed Material Blacklist Check.");
-					if (Blacklists.checkExistingName(player)) { // Check Existing Name Blacklist
+					if (Blacklists.checkExistingName(player, EpicRenameCommands.RENAME)) { // Check Existing Name Blacklist
 						Debug.send("[RenameUtil] Passed Existing Name Blacklist Check.");
-						if (Blacklists.checkExistingLore(player)) { // Check Existing Lore Blacklist
+						if (Blacklists.checkExistingLore(player, EpicRenameCommands.RENAME)) { // Check Existing Lore Blacklist
 							Debug.send("[RenameUtil] Passed Existing Lore Blacklist Check.");
 							if (CharLimit.checkCharLimit(args, player)) { // Check Character Limit
 								Debug.send("[RenameUtil] Passed Character Limit Check.");
@@ -77,7 +79,7 @@ public class RenameUtil {
 											Debug.send("[RenameUtil] Passed FormattingCodeCounter Maximum Check.");
 											// End Issue #32
 
-											completeArgs = Messager.color(Main.getInstance().getConfig().getString("command_argument.prefixes.rename") 
+											completeArgs = Messager.colorItemText(Main.getInstance().getConfig().getString("command_argument.prefixes.rename") 
 													+ completeArgs + Main.getInstance().getConfig().getString("command_argument.suffixes.rename"));
 											
 											EcoMessage ecoStatus = EconomyManager.takeMoney(player,	EpicRenameCommands.RENAME);
@@ -139,6 +141,10 @@ public class RenameUtil {
 					Messager.msgPlayer(Main.getMsgFromConfig("rename.blacklisted_material_found"), player);
 					return;
 				}
+				} else {
+					Messager.msgPlayer(Main.getMsgFromConfig("rename.blacklisted_regex_found"), player);
+					return;
+				}
 			} else {
 				Messager.msgPlayer(Main.getMsgFromConfig("rename.blacklisted_word_found"), player);
 				return;
@@ -178,7 +184,7 @@ public class RenameUtil {
 		Debug.send("The complete args result is: " + completeArgs);
 
 		ItemMeta im = toRename.getItemMeta();
-		im.setDisplayName(Messager.color(completeArgs));
+		im.setDisplayName(Messager.colorItemText(completeArgs));
 		toRename.setItemMeta(im);
 
 		return toRename;

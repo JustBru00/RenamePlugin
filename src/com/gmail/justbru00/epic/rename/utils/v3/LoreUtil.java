@@ -35,25 +35,31 @@ public class LoreUtil {
 		}
 
 		// Check Blacklist
-		if (!Blacklists.checkTextBlacklist(args, player)) {
+		if (!Blacklists.checkTextBlacklist(args, player, EpicRenameCommands.SETLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_word_found"), player);
+			return;
+		}
+		
+		// Issue #184
+		if (!Blacklists.checkRegexBlacklist(args, player, EpicRenameCommands.SETLORELINE)) {
+			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_regex_found"), player);
 			return;
 		}
 
 		// Whoops forgot this in the release
-		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player)) {
+		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player, EpicRenameCommands.SETLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_material_found"), player);
 			return;
 		}
 		
 		// Check Existing Name Blacklist #81
-		if (!Blacklists.checkExistingName(player)) {
+		if (!Blacklists.checkExistingName(player, EpicRenameCommands.SETLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_existing_name_found"), player);
 			return;
 		}
 		
 		// Check Existing Lore Blacklist #81
-		if (!Blacklists.checkExistingLore(player)) {
+		if (!Blacklists.checkExistingLore(player, EpicRenameCommands.SETLORELINE)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("setloreline.blacklisted_existing_lore_found"), player);
 			return;
 		}
@@ -87,7 +93,7 @@ public class LoreUtil {
 		
 		List<String> newLore = new ArrayList<String>();
 
-		loreToBeSet = Messager.color(loreToBeSet);
+		loreToBeSet = Messager.colorItemText(loreToBeSet);
 
 		Debug.send("Colored args are: " + loreToBeSet);
 
@@ -171,13 +177,15 @@ public class LoreUtil {
 	 * @param player
 	 */
 	public static void loreHandle(String[] args, Player player) {
-		if (Blacklists.checkTextBlacklist(args, player)) {
+		if (Blacklists.checkTextBlacklist(args, player, EpicRenameCommands.LORE)) {
 			Debug.send("[LoreUtil] Passed Text Blacklist");
-			if (Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player)) {
+			if (Blacklists.checkRegexBlacklist(args, player, EpicRenameCommands.LORE)) {
+				Debug.send("[LoreUtil] Passed Regex Blacklist");
+			if (Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player, EpicRenameCommands.LORE)) {
 				Debug.send("[LoreUtil] Passed Material Blacklist");
-				if (Blacklists.checkExistingName(player)) {
+				if (Blacklists.checkExistingName(player, EpicRenameCommands.LORE)) {
 					Debug.send("[LoreUtil] Passed Existing Name Blacklist");
-					if (Blacklists.checkExistingLore(player)) {
+					if (Blacklists.checkExistingLore(player, EpicRenameCommands.LORE)) {
 						Debug.send("[LoreUtil] Passed Existing Lore Blacklist");
 
 						if (FormattingPermManager.checkPerms(EpicRenameCommands.LORE, args, player)) {
@@ -264,6 +272,10 @@ public class LoreUtil {
 				Messager.msgPlayer(Main.getMsgFromConfig("lore.blacklisted_material_found"), player);
 				return;
 			}
+			} else {
+				Messager.msgPlayer(Main.getMsgFromConfig("lore.blacklisted_regex_found"), player);
+				return;
+			}
 		} else {
 			Messager.msgPlayer(Main.getMsgFromConfig("lore.blacklisted_word_found"), player);
 			return;
@@ -330,7 +342,7 @@ public class LoreUtil {
 		// END ISSUE #185
 
 		for (String item : toBeLore) {			
-			loreToReturn.add(eachLinePrefix + Messager.color(item.replace("|", "")) + eachLineSuffix);			
+			loreToReturn.add(eachLinePrefix + Messager.colorItemText(item.replace("|", "")) + eachLineSuffix);			
 		}		
 
 		return loreToReturn;

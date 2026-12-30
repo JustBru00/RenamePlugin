@@ -42,6 +42,26 @@ public class Messager {
 	}
 	
 	/**
+	 * ISSUE #194
+	 * Colors player-provided item name or lore text.
+	 * Applies MiniMessage parsing when enabled, then the existing color code handling.
+	 * Plugin messages should keep using {@link #color(String)}.
+	 * @param uncolored Player provided text.
+	 * @return Colored text ready to be stored on an item.
+	 */
+	public static String colorItemText(String uncolored) {
+		if (uncolored == null) {
+			return uncolored;
+		}
+		
+		if (MiniMessageUtil.isEnabled()) {
+			uncolored = MiniMessageUtil.parseToLegacy(uncolored);
+		}
+		
+		return color(uncolored);
+	}
+	
+	/**
 	 * ISSUE #150
 	 * Converts hex color codes.
 	 * @param uncolored

@@ -38,19 +38,19 @@ public class RemoveLore implements CommandExecutor {
 						}
 						
 						// Check Blacklist
-						if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player)) {
+						if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player, EpicRenameCommands.REMOVELORE)) {
 							Messager.msgPlayer(Main.getMsgFromConfig("removelore.blacklisted_material_found"), player);
 							return true;
 						}
 						
 						// Check Existing Name Blacklist
-						if (!Blacklists.checkExistingName(player)) {
+						if (!Blacklists.checkExistingName(player, EpicRenameCommands.REMOVELORE)) {
 							Messager.msgPlayer(Main.getMsgFromConfig("removelore.blacklisted_existing_name_found"), player);
 							return true;
 						}
 						
 						// Check Existing Lore Blacklist
-						if (!Blacklists.checkExistingLore(player)) {
+						if (!Blacklists.checkExistingLore(player, EpicRenameCommands.REMOVELORE)) {
 							Messager.msgPlayer(Main.getMsgFromConfig("removelore.blacklisted_existing_lore_found"), player);
 							return true;
 						}

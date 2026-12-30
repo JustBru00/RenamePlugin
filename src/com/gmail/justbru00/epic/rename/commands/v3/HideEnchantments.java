@@ -48,20 +48,20 @@ public class HideEnchantments implements CommandExecutor {
 		Material m = inHand.getType();
 						
 		// Issue #76 | Check Blacklist
-		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player)) {
+		if (!Blacklists.checkMaterialBlacklist(RenameUtil.getInHand(player).getType(), player, EpicRenameCommands.HIDEENCHANTMENTS)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("hideenchantments.blacklisted_material_found"), player);
 			return true;
 		}
 		// End Issue #76
 						
 		// Check Existing Name Blacklist #81
-		if (!Blacklists.checkExistingName(player)) {
+		if (!Blacklists.checkExistingName(player, EpicRenameCommands.HIDEENCHANTMENTS)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("hideenchantments.blacklisted_existing_name_found"), player);
 			return true;
 		}
 						
 		// Check Existing Lore Blacklist #81
-		if (!Blacklists.checkExistingLore(player)) {
+		if (!Blacklists.checkExistingLore(player, EpicRenameCommands.HIDEENCHANTMENTS)) {
 			Messager.msgPlayer(Main.getMsgFromConfig("hideenchantments.blacklisted_existing_lore_found"), player);
 			return true;
 		}

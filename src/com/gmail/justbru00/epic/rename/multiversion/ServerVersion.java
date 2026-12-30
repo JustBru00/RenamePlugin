@@ -46,13 +46,34 @@ public class ServerVersion {
     public static ServerVersion parseVersion(String version) {
         try {
             String[] parts = version.split("\\.");
-            int major = Integer.parseInt(parts[0]);
-            int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
-            int patch = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
-            return new ServerVersion(major, minor, patch);
+            int[] nums = new int[3];
+            int count = 0;
+            for (int i = 0; i < parts.length; i++) {
+                if (count == 3 || !isNumeric(parts[i])) {
+                    break;
+                }
+                nums[count] = Integer.parseInt(parts[i]);
+                count++;
+            }
+            if (count == 0) {
+                throw new NumberFormatException(version);
+            }
+            return new ServerVersion(nums[0], nums[1], nums[2]);
         } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
             Messager.msgConsole("&c[CheckServerVersion] Failed to parse the MC version from '" + version + "'.  Assuming 1.20.5 or newer.");
             return new ServerVersion(1, 20, 5);
         }
+    }
+
+    private static boolean isNumeric(String part) {
+        if (part == null || part.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < part.length(); i++) {
+            if (!Character.isDigit(part.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
