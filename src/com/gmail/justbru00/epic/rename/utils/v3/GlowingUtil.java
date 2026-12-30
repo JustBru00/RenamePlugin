@@ -153,6 +153,9 @@ public class GlowingUtil {
     }
 
     public static boolean isGlowingItem(ItemStack itemStack) {
+        if (itemStack == null || itemStack.getType() == Material.AIR || !itemStack.hasItemMeta()) {
+            return false;
+        }
         boolean modern = isGlowingItemModern(itemStack);
         if (modern) {
             return true;

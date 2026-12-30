@@ -377,12 +377,12 @@ permissions:
   epicrename.unhideenchantments.material.*:
     description: Allows all materials for the /unhideenchantments command.      
 
-  epicrename.setloreline:
-    description: Basic permission for the /setloreline command.  
+  epicrename.addloreline:
+    description: Basic permission for the /addloreline command.  
   epicrename.addloreline.material.MATERIAL_HERE:
     description: Placeholder permission. Use an actual bukkit material for this permission to work. Ex. epicrename.addloreline.material.STONE
   epicrename.addloreline.material.*:
-    description: Allows all materials for the /setloreline command.
+    description: Allows all materials for the /addloreline command.
   epicrename.addloreline.format.a:
     description: Permission for the color code a. 
   epicrename.addloreline.format.b:
