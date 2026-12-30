@@ -54,14 +54,6 @@ public class ItemAttributeTabCompleter implements TabCompleter {
 			return empty;
 		}
 		
-		if (args.length == 4) {
-			String action = args[0].toLowerCase(Locale.ENGLISH);
-			if (action.equals("add") || action.equals("set")) {
-				return filter(AttributeUtil.OPERATION_CHOICES, args[3]);
-			}
-			return empty;
-		}
-		
 		return empty;
 	}
 	

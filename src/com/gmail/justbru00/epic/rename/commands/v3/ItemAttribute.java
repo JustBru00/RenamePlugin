@@ -63,7 +63,7 @@ public class ItemAttribute implements CommandExecutor {
 			return true;
 		}
 		
-		if ((action.equals("add") || action.equals("set")) && (args.length < 3 || args.length > 4)) {
+		if ((action.equals("add") || action.equals("set")) && args.length != 3) {
 			Messager.msgSenderWithConfigMsg("itemattribute.wrong_args", sender);
 			return true;
 		}
@@ -192,21 +192,11 @@ public class ItemAttribute implements CommandExecutor {
 			return true;
 		}
 		
-		AttributeModifier.Operation operation = AttributeUtil.getOperation(args.length >= 4 ? args[3] : null);
-		if (operation == null) {
-			if (args.length >= 4) {
-				Messager.msgPlayer(Main.getMsgFromConfig("itemattribute.invalid_operation"), player);
-			} else {
-				Messager.msgPlayer(Main.getMsgFromConfig("itemattribute.not_supported"), player);
-			}
-			return true;
-		}
-		
 		if (replaceExisting) {
 			AttributeUtil.removeAttribute(im, attribute);
 		}
 		
-		AttributeModifier modifier = AttributeUtil.createModifier(amount, operation);
+		AttributeModifier modifier = AttributeUtil.createModifier(amount);
 		if (modifier == null) {
 			Messager.msgPlayer(Main.getMsgFromConfig("itemattribute.not_supported"), player);
 			return true;
@@ -223,7 +213,6 @@ public class ItemAttribute implements CommandExecutor {
 		String msg = Main.getMsgFromConfig(successKey);
 		msg = msg.replace("{attribute}", AttributeUtil.friendlyAttributeName(attribute));
 		msg = msg.replace("{amount}", AttributeUtil.formatAmount(amount));
-		msg = msg.replace("{operation}", AttributeUtil.friendlyOperationName(operation));
 		Messager.msgPlayer(msg, player);
 		return true;
 	}

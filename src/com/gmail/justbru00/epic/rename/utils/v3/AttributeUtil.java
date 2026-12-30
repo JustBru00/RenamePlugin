@@ -24,7 +24,6 @@ import com.google.common.collect.Multimap;
 public class AttributeUtil {
 
 	public static final String[] ACTION_CHOICES = new String[] { "add", "set", "remove", "list", "clear" };
-	public static final String[] OPERATION_CHOICES = new String[] { "add_number", "add_scalar", "multiply_scalar_1" };
 	
 	private static final String[] FRIENDLY_ATTRIBUTE_CHOICES = new String[] {
 			"attack_damage", "attack_speed", "max_health", "armor", "armor_toughness",
@@ -123,34 +122,6 @@ public class AttributeUtil {
 	}
 	
 	/**
-	 * Resolves a player provided operation name.
-	 * @param name The player argument. Null uses ADD_NUMBER / ADD_VALUE.
-	 * @return The matching operation, or null if it is unknown.
-	 */
-	public static AttributeModifier.Operation getOperation(String name) {
-		if (name == null || name.isEmpty()) {
-			AttributeModifier.Operation fallback = valueOfOperation("ADD_NUMBER", "ADD_VALUE");
-			return fallback;
-		}
-		
-		String key = normalize(name);
-		if (key.equals("add") || key.equals("add_number") || key.equals("addnumber")
-				|| key.equals("add_value") || key.equals("addvalue") || key.equals("number")) {
-			return valueOfOperation("ADD_NUMBER", "ADD_VALUE");
-		} else if (key.equals("multiply") || key.equals("add_scalar") || key.equals("addscalar")
-				|| key.equals("scalar") || key.equals("percent") || key.equals("add_multiplied_base")
-				|| key.equals("addmultipliedbase")) {
-			return valueOfOperation("ADD_SCALAR", "ADD_MULTIPLIED_BASE");
-		} else if (key.equals("multiply_total") || key.equals("multiplytotal") || key.equals("multiply_scalar")
-				|| key.equals("multiply_scalar_1") || key.equals("multiplyscalar1")
-				|| key.equals("add_multiplied_total") || key.equals("addmultipliedtotal")) {
-			return valueOfOperation("MULTIPLY_SCALAR_1", "ADD_MULTIPLIED_TOTAL");
-		}
-		
-		return valueOfOperation(key.toUpperCase(Locale.ENGLISH));
-	}
-	
-	/**
 	 * @return Attribute names for tab completion on this server.
 	 */
 	public static List<String> getAttributeChoices() {
@@ -172,12 +143,16 @@ public class AttributeUtil {
 	}
 	
 	/**
-	 * Creates a main-hand attribute modifier using the API available on this server version.
+	 * Creates a main-hand add-number attribute modifier using the API available on this server version.
 	 * @param amount The modifier amount.
-	 * @param operation The operation.
 	 * @return The modifier, or null if it could not be created.
 	 */
-	public static AttributeModifier createModifier(double amount, AttributeModifier.Operation operation) {
+	public static AttributeModifier createModifier(double amount) {
+		AttributeModifier.Operation operation = valueOfOperation("ADD_NUMBER", "ADD_VALUE");
+		if (operation == null) {
+			return null;
+		}
+		
 		EquipmentSlot slot = valueOfSlot("HAND", "MAIN_HAND");
 		try {
 			return new AttributeModifier(UUID.randomUUID(), "epicrename", amount, operation, slot);
@@ -296,15 +271,12 @@ public class AttributeUtil {
 	
 	/**
 	 * Formats a single modifier for chat output.
-	 * Placeholders are filled by the caller from this string:
-	 * attribute, amount, operation, slot.
+	 * Placeholders: attribute, amount.
 	 */
 	public static String formatModifierLine(String template, Attribute attribute, AttributeModifier modifier) {
 		String line = template;
 		line = line.replace("{attribute}", friendlyAttributeName(attribute));
 		line = line.replace("{amount}", formatAmount(modifier.getAmount()));
-		line = line.replace("{operation}", friendlyOperationName(modifier.getOperation()));
-		line = line.replace("{slot}", friendlySlotName(modifier));
 		return line;
 	}
 	
@@ -315,38 +287,11 @@ public class AttributeUtil {
 		return attribute.name().toLowerCase(Locale.ENGLISH);
 	}
 	
-	public static String friendlyOperationName(AttributeModifier.Operation operation) {
-		if (operation == null) {
-			return "unknown";
-		}
-		return operation.name().toLowerCase(Locale.ENGLISH);
-	}
-	
-	private static String friendlySlotName(EquipmentSlot slot) {
-		if (slot == null) {
-			return "mainhand";
-		}
-		if (slot.name().equals("HAND") || slot.name().equals("MAIN_HAND")) {
-			return "mainhand";
-		} else if (slot.name().equals("OFF_HAND") || slot.name().equals("OFFHAND")) {
-			return "offhand";
-		}
-		return slot.name().toLowerCase(Locale.ENGLISH);
-	}
-	
 	public static String formatAmount(double amount) {
 		if (amount > 0) {
 			return "+" + stripTrailingZeros(amount);
 		}
 		return stripTrailingZeros(amount);
-	}
-	
-	private static String friendlySlotName(AttributeModifier modifier) {
-		try {
-			return friendlySlotName(modifier.getSlot());
-		} catch (NoSuchMethodError e) {
-			return "unknown";
-		}
 	}
 	
 	private static String stripTrailingZeros(double amount) {

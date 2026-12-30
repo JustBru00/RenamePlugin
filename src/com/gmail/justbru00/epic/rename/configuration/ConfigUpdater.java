@@ -473,7 +473,7 @@ public class ConfigUpdater {
 		updateMessagesYmlString("itemattribute.no_permission", "&cSorry you don't have permission to perform that command.");
 		updateMessagesYmlString("itemattribute.wrong_sender", "&cSorry only a player can use that command.");
 		updateMessagesYmlString("itemattribute.disabled_world", "&cYou are in a disabled world.");
-		updateMessagesYmlString("itemattribute.wrong_args", "&cUsage: /itemattribute <add,set,remove,list,clear> [attribute] [amount] [operation]");
+		updateMessagesYmlString("itemattribute.wrong_args", "&cUsage: /itemattribute <add,set,remove,list,clear> [attribute] [amount]");
 		updateMessagesYmlString("itemattribute.blacklisted_material_found", "&cSorry that material is blacklisted.");
 		updateMessagesYmlString("itemattribute.blacklisted_existing_name_found", "&cSorry that item has an existing name that is blacklisted.");
 		updateMessagesYmlString("itemattribute.blacklisted_existing_lore_found", "&cSorry that item has an existing line of lore that is blacklisted.");
@@ -481,14 +481,13 @@ public class ConfigUpdater {
 		updateMessagesYmlString("itemattribute.cannot_edit_air", "&cSorry you can't edit nothing.");
 		updateMessagesYmlString("itemattribute.invalid_attribute", "&cSorry that attribute is not valid or is not supported on this server version.");
 		updateMessagesYmlString("itemattribute.invalid_amount", "&cSorry that amount is not a valid number.");
-		updateMessagesYmlString("itemattribute.invalid_operation", "&cSorry that operation is not valid. Use add_number, add_scalar, or multiply_scalar_1.");
 		updateMessagesYmlString("itemattribute.not_supported", "&cEditing item attributes is not supported on this server version.");
-		updateMessagesYmlString("itemattribute.add_success", "&aAdded {amount} {attribute} ({operation}).");
-		updateMessagesYmlString("itemattribute.set_success", "&aSet {attribute} to {amount} ({operation}).");
+		updateMessagesYmlString("itemattribute.add_success", "&aAdded {amount} {attribute}.");
+		updateMessagesYmlString("itemattribute.set_success", "&aSet {attribute} to {amount}.");
 		updateMessagesYmlString("itemattribute.remove_success", "&aRemoved {attribute} from the item.");
 		updateMessagesYmlString("itemattribute.remove_none", "&cThat item has no modifiers for {attribute}.");
 		updateMessagesYmlString("itemattribute.list_header", "&6Attributes on this item:");
-		updateMessagesYmlString("itemattribute.list_line", "&e{attribute}: &f{amount} {operation} &7({slot})");
+		updateMessagesYmlString("itemattribute.list_line", "&e{attribute}: &f{amount}");
 		updateMessagesYmlString("itemattribute.list_empty", "&cThis item has no attribute modifiers.");
 		updateMessagesYmlString("itemattribute.clear_success", "&aRemoved all attribute modifiers from the item.");
 		updateMessagesYmlString("itemattribute.clear_none", "&cThat item has no attribute modifiers.");
