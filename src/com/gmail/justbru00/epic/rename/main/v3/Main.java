@@ -118,7 +118,7 @@ public class Main extends JavaPlugin {
 		checkServerVersion();
 
 		Messager.msgConsole("&bVersion: &c" + PLUGIN_VERSION + " &bMC Version: &c" + MC_VERSION.toString());
-		Messager.msgConsole("&cThis plugin is Copyright (c) 2025 Justin \"JustBru00\" Brubaker. This plugin is licensed under the MPL v2.0. "
+		Messager.msgConsole("&cThis plugin is Copyright (c) 2026 Justin \"JustBru00\" Brubaker. This plugin is licensed under the MPL v2.0. "
 				+ "You can view a copy of the MPL v2.0 license at: http://bit.ly/2eMknxx");
 
 		Messager.msgConsole("&aStarting to enable plugin...");
