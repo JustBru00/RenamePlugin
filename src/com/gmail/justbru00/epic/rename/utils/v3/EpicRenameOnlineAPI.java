@@ -7,6 +7,7 @@ package com.gmail.justbru00.epic.rename.utils.v3;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.MalformedURLException;
@@ -146,7 +147,20 @@ public class EpicRenameOnlineAPI {
 		out.flush();
 		out.close();
 
-		BufferedReader reader = new BufferedReader(new InputStreamReader(httpsCon.getInputStream(), "UTF-8"));
+		int responseCode = httpsCon.getResponseCode();
+		Debug.send("[EpicRenameOnlineAPI] POST response code was: " + responseCode);
+
+		BufferedReader reader;
+		if (responseCode >= 200 && responseCode < 300) {
+			reader = new BufferedReader(new InputStreamReader(httpsCon.getInputStream(), "UTF-8"));
+		} else {
+			InputStream errorStream = httpsCon.getErrorStream();
+			if (errorStream == null) {
+				return "ERROR: HTTP " + responseCode;
+			}
+			reader = new BufferedReader(new InputStreamReader(errorStream, "UTF-8"));
+		}
+
 		StringBuilder builder = new StringBuilder();
 		String line;
 		while ((line = reader.readLine()) != null) {
@@ -159,7 +173,13 @@ public class EpicRenameOnlineAPI {
 
 		String response = builder.toString();
 
-		Debug.send("[EpicRenameOnlineAPI] POST response code was: " + httpsCon.getResponseCode());
+		if (responseCode < 200 || responseCode >= 300) {
+			if (response.trim().equals("")) {
+				response = "ERROR: HTTP " + responseCode;
+			} else if (!response.startsWith("ERROR:")) {
+				response = "ERROR: HTTP " + responseCode + " " + response;
+			}
+		}
 
 		if (response.contains("ERROR:")) {
 			Debug.send("[EpicRenameOnlineAPI] FAILED TO POST: " + response);
