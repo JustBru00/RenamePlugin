@@ -36,7 +36,8 @@ public class MiniMessageUtil {
 	
 	/**
 	 * Parses MiniMessage tags into legacy section-sign color codes.
-	 * Returns the original string if parsing fails or MiniMessage is disabled.
+	 * Returns the original string if parsing fails, MiniMessage is disabled,
+	 * the text has no MiniMessage tags, or the text is already legacy-colored.
 	 * @param input The player provided text.
 	 * @return Legacy formatted text.
 	 */
@@ -49,6 +50,14 @@ public class MiniMessageUtil {
 			return input;
 		}
 		
+		if (containsLegacySectionCodes(input)) {
+			return input;
+		}
+		
+		if (!containsMiniMessageTags(input)) {
+			return input;
+		}
+		
 		try {
 			Component component = getMiniMessage().deserialize(input);
 			return getLegacySerializer().serialize(component);
@@ -56,6 +65,37 @@ public class MiniMessageUtil {
 			Debug.send("[MiniMessageUtil] Failed to parse MiniMessage: " + e.getMessage());
 			return input;
 		}
+	}
+	
+	/**
+	 * MiniMessage throws when it sees section-sign color codes. Skip those strings
+	 * so a second colorItemText pass on already colored text is safe.
+	 */
+	private static boolean containsLegacySectionCodes(String input) {
+		int section = input.indexOf(ChatColor.COLOR_CHAR);
+		if (section < 0) {
+			return false;
+		}
+		
+		for (int i = section; i < input.length() - 1; i++) {
+			if (input.charAt(i) != ChatColor.COLOR_CHAR) {
+				continue;
+			}
+			char next = Character.toLowerCase(input.charAt(i + 1));
+			if ((next >= '0' && next <= '9') || (next >= 'a' && next <= 'f')
+					|| next == 'r' || (next >= 'k' && next <= 'o') || next == 'x') {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	private static boolean containsMiniMessageTags(String input) {
+		int open = input.indexOf('<');
+		if (open < 0) {
+			return false;
+		}
+		return input.indexOf('>', open) > open;
 	}
 	
 	/**

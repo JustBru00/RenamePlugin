@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.gmail.justbru00</groupId>
 	<artifactId>epicrename</artifactId>
-	<version>3.13-SNAPSHOT+december.24.2026</version>
+	<version>3.13-SNAPSHOT+december.29.2026</version>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -15,8 +15,17 @@
 		<resources>
 			<resource>
 				<directory>src</directory>
+				<filtering>true</filtering>
+				<includes>
+					<include>plugin.yml</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src</directory>
+				<filtering>false</filtering>
 				<excludes>
 					<exclude>**/*.java</exclude>
+					<exclude>plugin.yml</exclude>
 				</excludes>
 			</resource>
 		</resources>
